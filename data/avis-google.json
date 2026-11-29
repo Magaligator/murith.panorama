@@ -1,0 +1,136 @@
+{
+ "_doc": "Avis Google affichés dans la section « Avis » des 6 pages d'accueil. Régénéré par _build/avis_google.mjs (--fetch interroge Google Places chaque jour via .github/workflows/avis-google.yml). 'hidden' : liste de noms (ex. \"Lee G.\") à ne pas afficher.",
+ "placeId": "ChIJmZLUTdJ6jEcRuTHanKW0cQg",
+ "searchQuery": "Pompes Funèbres A. Murith SA Genève",
+ "rating": 4.8,
+ "count": 44,
+ "updated": "2026-11-29",
+ "display": {
+  "max": 8,
+  "minChars": 20,
+  "maxChars": 300
+ },
+ "hidden": [],
+ "reviews": [
+  {
+   "id": "manuel-gabrielle-o",
+   "author": "Gabrielle O.",
+   "rating": 5,
+   "date": "2026-11-26T12:00:00Z",
+   "approxDate": true,
+   "text": {
+    "fr": "Tout était parfait. Merci",
+    "en": "Everything was perfect. Thank you",
+    "de": "Alles war perfekt. Danke",
+    "it": "Tutto è stato perfetto. Grazie",
+    "es": "Todo fue perfecto. Gracias",
+    "pt": "Tudo foi perfeito. Obrigado"
+   }
+  },
+  {
+   "id": "manuel-reynald-h",
+   "author": "Reynald H.",
+   "rating": 5,
+   "date": "2026-11-22T12:00:00Z",
+   "approxDate": true,
+   "text": {
+    "fr": "Accueil très adapté et efficacité",
+    "en": "A very well-suited welcome and great efficiency",
+    "de": "Sehr einfühlsamer Empfang und hohe Effizienz",
+    "it": "Accoglienza molto adeguata ed efficienza",
+    "es": "Una acogida muy adecuada y mucha eficacia",
+    "pt": "Um acolhimento muito adequado e grande eficiência"
+   }
+  },
+  {
+   "id": "manuel-claire-esther-p",
+   "author": "Claire-Esther P.",
+   "rating": 5,
+   "date": "2026-11-08T12:00:00Z",
+   "approxDate": true,
+   "text": {
+    "fr": "Un grand merci aux Pompes Funèbres Murith pour leur accompagnement lors du départ de notre grand-mère. Dans ces moments où l’on ne sait pas toujours quoi faire ni quoi dire, leur gentillesse et leur attention nous ont vraiment touchés. Nous nous sommes sentis entourés et soutenus.",
+    "en": "A big thank you to Murith Funeral Services for their support when our grandmother passed away. At times when we don't always know what to do or what to say, their kindness and attentiveness truly touched us. We felt surrounded and supported.",
+    "de": "Ein grosses Dankeschön an das Bestattungsinstitut Murith für die Begleitung beim Abschied von unserer Grossmutter. In solchen Momenten, in denen man oft nicht weiss, was man tun oder sagen soll, haben uns ihre Freundlichkeit und ihre Aufmerksamkeit wirklich berührt. Wir fühlten uns umsorgt und unterstützt.",
+    "it": "Un grande grazie alle Pompes Funèbres Murith per l'accompagnamento in occasione della scomparsa di nostra nonna. In momenti in cui non si sa sempre cosa fare né cosa dire, la loro gentilezza e la loro attenzione ci hanno davvero toccati. Ci siamo sentiti circondati e sostenuti.",
+    "es": "Muchas gracias a los Servicios Funerarios Murith por su acompañamiento en la despedida de nuestra abuela. En esos momentos en que no siempre se sabe qué hacer ni qué decir, su amabilidad y su atención nos conmovieron de verdad. Nos sentimos arropados y apoyados.",
+    "pt": "Um grande obrigado aos Serviços Funerários Murith pelo acompanhamento na partida da nossa avó. Nestes momentos em que nem sempre se sabe o que fazer ou o que dizer, a sua gentileza e a sua atenção tocaram-nos verdadeiramente. Sentimo-nos acolhidos e apoiados."
+   }
+  },
+  {
+   "id": "manuel-lee-g",
+   "author": "Lee G.",
+   "rating": 5,
+   "date": "2026-10-29T12:00:00Z",
+   "approxDate": true,
+   "text": {
+    "fr": "Merci à toute l’équipe pour votre gentillesse et votre présence. Nous avons pu dire au revoir à notre grand-père dans un cadre apaisant. La cérémonie était très émouvante, avec des mots justes et de beaux souvenirs partagés. Nous avons beaucoup apprécié votre attention dans ce moment difficile.",
+    "en": "Thank you to the whole team for your kindness and your presence. We were able to say goodbye to our grandfather in a peaceful setting. The ceremony was very moving, with fitting words and beautiful shared memories. We greatly appreciated your attentiveness during this difficult time.",
+    "de": "Danke an das ganze Team für Ihre Freundlichkeit und Ihre Anwesenheit. Wir konnten uns in einem friedlichen Rahmen von unserem Grossvater verabschieden. Die Zeremonie war sehr bewegend, mit treffenden Worten und schönen gemeinsamen Erinnerungen. Wir haben Ihre Aufmerksamkeit in diesem schweren Moment sehr geschätzt.",
+    "it": "Grazie a tutta l'équipe per la vostra gentilezza e la vostra presenza. Abbiamo potuto salutare nostro nonno in un ambiente sereno. La cerimonia è stata molto toccante, con parole giuste e bei ricordi condivisi. Abbiamo apprezzato molto la vostra attenzione in questo momento difficile.",
+    "es": "Gracias a todo el equipo por su amabilidad y su presencia. Pudimos despedirnos de nuestro abuelo en un entorno sereno. La ceremonia fue muy emotiva, con palabras acertadas y bonitos recuerdos compartidos. Apreciamos mucho su atención en este momento difícil.",
+    "pt": "Obrigado a toda a equipa pela vossa gentileza e pela vossa presença. Pudemos despedir-nos do nosso avô num ambiente tranquilo. A cerimónia foi muito emotiva, com palavras certas e belas recordações partilhadas. Apreciámos muito a vossa atenção neste momento difícil."
+   }
+  },
+  {
+   "id": "manuel-virginie-p",
+   "author": "Virginie P.",
+   "rating": 5,
+   "date": "2026-09-29T12:00:00Z",
+   "approxDate": true,
+   "text": {
+    "fr": "Un merci plein de reconnaissance et de gratitude à l'équipe Murith pour son accompagnement aussi bienveillant qu'efficace. Vous avez été d'un inestimable soutien pour notre famille et nos proches. …",
+    "en": "A heartfelt thank you, full of gratitude, to the Murith team for support that was as caring as it was efficient. You were an invaluable help to our family and our loved ones. …",
+    "de": "Ein Dank voller Anerkennung und Dankbarkeit an das Murith-Team für eine ebenso wohlwollende wie effiziente Begleitung. Sie waren eine unschätzbare Stütze für unsere Familie und unsere Nächsten. …",
+    "it": "Un grazie pieno di riconoscenza e gratitudine all'équipe Murith per un accompagnamento tanto premuroso quanto efficiente. Siete stati un sostegno inestimabile per la nostra famiglia e i nostri cari. …",
+    "es": "Un agradecimiento lleno de reconocimiento y gratitud al equipo Murith por un acompañamiento tan afectuoso como eficaz. Fueron un apoyo inestimable para nuestra familia y nuestros allegados. …",
+    "pt": "Um agradecimento cheio de reconhecimento e gratidão à equipa Murith por um acompanhamento tão atencioso quanto eficaz. Foram um apoio inestimável para a nossa família e para os nossos. …"
+   }
+  },
+  {
+   "id": "manuel-anissa-s",
+   "author": "Anissa S.",
+   "rating": 5,
+   "date": "2026-09-29T11:00:00Z",
+   "approxDate": true,
+   "text": {
+    "fr": "Un immense merci à toute l'équipe des Pompes Funèbres Murith. Un grand merci tout particulièrement à Philippe, qui nous a accompagnés avec beaucoup de soin, de bienveillance et de très bons conseils tout au long de cette épreuve. …",
+    "en": "An immense thank you to the whole team at Murith Funeral Services. A special thank you to Philippe, who guided us with great care, kindness and very good advice throughout this ordeal. …",
+    "de": "Ein riesiges Dankeschön an das ganze Team des Bestattungsinstituts Murith. Ein besonderer Dank gilt Philippe, der uns während dieser schweren Zeit mit grosser Sorgfalt, Wohlwollen und sehr gutem Rat begleitet hat. …",
+    "it": "Un immenso grazie a tutta l'équipe delle Pompes Funèbres Murith. Un grazie particolare a Philippe, che ci ha accompagnati con grande cura, premura e ottimi consigli per tutta questa prova. …",
+    "es": "Un inmenso agradecimiento a todo el equipo de los Servicios Funerarios Murith. Gracias muy especialmente a Philippe, que nos acompañó con mucho cuidado, afecto y muy buenos consejos durante toda esta prueba. …",
+    "pt": "Um imenso obrigado a toda a equipa dos Serviços Funerários Murith. Um obrigado muito especial ao Philippe, que nos acompanhou com muito cuidado, carinho e muito bons conselhos ao longo desta provação. …"
+   }
+  },
+  {
+   "id": "manuel-cedric-g",
+   "author": "Cédric G.",
+   "rating": 5,
+   "date": "2026-08-29T12:00:00Z",
+   "approxDate": true,
+   "text": {
+    "fr": "Nous avons fait appel à la maison Murith pour les obsèques de notre grand maman. Dès le premier rendez-vous, nous nous sommes sentis bien entourés et surtout soulagés de ne pas avoir à penser à tout. La cérémonie était exactement comme nous la souhaitions. Merci à toute l'équipe.",
+    "en": "We turned to Maison Murith for our grandmother's funeral. From the first appointment, we felt well supported and above all relieved not to have to think of everything. The ceremony was exactly as we wanted it. Thank you to the whole team.",
+    "de": "Wir haben uns für die Bestattung unserer Grossmutter an das Haus Murith gewandt. Schon beim ersten Termin fühlten wir uns gut aufgehoben und vor allem erleichtert, nicht an alles denken zu müssen. Die Trauerfeier war genau so, wie wir sie uns gewünscht hatten. Danke an das ganze Team.",
+    "it": "Ci siamo rivolti alla Maison Murith per i funerali della nostra nonna. Fin dal primo appuntamento ci siamo sentiti ben circondati e soprattutto sollevati di non dover pensare a tutto. La cerimonia è stata esattamente come la desideravamo. Grazie a tutta l'équipe.",
+    "es": "Acudimos a la casa Murith para el funeral de nuestra abuela. Desde la primera cita nos sentimos bien acompañados y, sobre todo, aliviados de no tener que pensar en todo. La ceremonia fue exactamente como la deseábamos. Gracias a todo el equipo.",
+    "pt": "Recorremos à casa Murith para o funeral da nossa avó. Desde a primeira reunião sentimo-nos bem acompanhados e, sobretudo, aliviados por não termos de pensar em tudo. A cerimónia foi exatamente como a desejávamos. Obrigado a toda a equipa."
+   }
+  },
+  {
+   "id": "manuel-philippe-k",
+   "author": "Philippe K.",
+   "rating": 5,
+   "date": "2026-07-29T12:00:00Z",
+   "approxDate": true,
+   "text": {
+    "fr": "… nous avons fait appel aux Pompes Funèbres A. Murith à Genève, qui nous ont donné pleine satisfaction. … C'est de tout cœur que nous les remercions pour leur grande compétence et sensibilité.",
+    "en": "… we turned to Pompes Funèbres A. Murith in Geneva, who gave us complete satisfaction. … We thank them wholeheartedly for their great competence and sensitivity.",
+    "de": "… haben wir uns an die Pompes Funèbres A. Murith in Genf gewandt, die uns vollauf zufriedengestellt haben. … Von ganzem Herzen danken wir ihnen für ihre grosse Kompetenz und Sensibilität.",
+    "it": "… ci siamo rivolti alle Pompes Funèbres A. Murith a Ginevra, che ci hanno dato piena soddisfazione. … Li ringraziamo di tutto cuore per la loro grande competenza e sensibilità.",
+    "es": "… acudimos a los Servicios Funerarios A. Murith en Ginebra, que nos dieron plena satisfacción. … Les damos las gracias de todo corazón por su gran competencia y sensibilidad.",
+    "pt": "… recorremos aos Serviços Funerários A. Murith em Genebra, que nos deram plena satisfação. … Agradecemos-lhes de todo o coração pela sua grande competência e sensibilidade."
+   }
+  }
+ ]
+}
