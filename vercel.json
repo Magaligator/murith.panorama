@@ -183,6 +183,26 @@
       "statusCode": 301
     },
     {
+      "source": "/en/tranports",
+      "destination": "/en/transports-funeraires",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/notrehistoire",
+      "destination": "/en/notre-histoire",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/about",
+      "destination": "/en/notre-histoire",
+      "statusCode": 301
+    },
+    {
+      "source": "/files/basic-html/:path*",
+      "destination": "/fleurs",
+      "statusCode": 301
+    },
+    {
       "source": "/en/produits",
       "destination": "/en/obseques",
       "permanent": true
