@@ -2480,3 +2480,17 @@ html[data-theme="panorama"][data-theme][lang] .hero-pan h1 .eyebrow{color:#E4CB8
 /* Carte « Préparer ses obsèques de son vivant » : titre de rubrique au-dessus */
 .cta-card.light>.eyebrow{align-self:flex-start;margin-bottom:1rem}
 @media(max-width:700px){html[data-theme][data-theme] .cta-card.light>.eyebrow{align-self:center;margin-bottom:.8rem}}
+
+/* ===== En-tête : la barre du haut (« Recevoir mon devis », langues, e-mail) reste collée sous le menu au défilement (écrans > 700 px) ===== */
+:root{--tb-h:46px}
+@media(min-width:701px){
+  .topbar{position:sticky;top:0;z-index:81;height:var(--tb-h);box-sizing:border-box}
+  .topbar .container{height:100%}
+  .site-header{top:var(--tb-h)}
+  html{scroll-padding-top:calc(var(--tb-h) + 110px)}
+  .tablist,.side-sticky{top:calc(var(--tb-h) + 120px)}
+  .hist-rail{top:calc(var(--hdr-h) + var(--tb-h))}
+  html[data-theme="panorama"] .tl-item{scroll-margin-top:calc(var(--hdr-h) + var(--tb-h) + 130px)}
+  .toc{top:calc(var(--hdr-h) + var(--tb-h) + 24px)}
+  html[data-theme="panorama"] #faq .sec-head{top:calc(var(--hdr-h) + var(--tb-h) + 24px)}
+}
