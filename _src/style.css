@@ -2494,3 +2494,10 @@ html[data-theme="panorama"][data-theme][lang] .hero-pan h1 .eyebrow{color:#E4CB8
   .toc{top:calc(var(--hdr-h) + var(--tb-h) + 24px)}
   html[data-theme="panorama"] #faq .sec-head{top:calc(var(--hdr-h) + var(--tb-h) + 24px)}
 }
+
+/* ===== Ordinateur : effet « verre dépoli » (transparence + flou) de la barre du haut et du menu au défilement ===== */
+@media(min-width:701px){
+  .topbar{transition:background-color .4s}
+  .topbar:has(+ .site-header.is-scrolled){background:rgba(31,52,92,.74);background:color-mix(in srgb,var(--topbar-bg) 74%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px)}
+  html[data-theme] .site-header.is-scrolled{background:rgba(255,255,255,.62);-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 14px 34px -24px rgba(25,53,84,.45)}
+}
