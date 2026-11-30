@@ -2494,3 +2494,8 @@ html[data-theme="panorama"][data-theme][lang] .hero-pan h1 .eyebrow{color:#E4CB8
   .toc{top:calc(var(--hdr-h) + var(--tb-h) + 24px)}
   html[data-theme="panorama"] #faq .sec-head{top:calc(var(--hdr-h) + var(--tb-h) + 24px)}
 }
+
+/* ===== Ordinateur : le menu devient translucide (verre dépoli) au défilement ; la barre du haut reste pleine ===== */
+@media(min-width:701px){
+  html[data-theme] .site-header.is-scrolled{background:rgba(255,255,255,.62);-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);border-bottom:1px solid rgba(255,255,255,.6);box-shadow:0 14px 34px -24px rgba(25,53,84,.45)}
+}
