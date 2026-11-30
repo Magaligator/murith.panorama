@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Signe tous les articles de blog (6 langues) : Jean-Marc Murith, spécialiste funéraire (brevet en pompes funèbres).
-Ajoute : « Par … » dans la ligne d'infos du haut, un encadré auteur en bas, l'auteur (Person) dans le JSON-LD Article.
+Ajoute (ou rafraîchit) : « Par … » dans la ligne d'infos du haut, un encadré auteur en bas, l'auteur (Person) dans le JSON-LD Article.
 Idempotent : relançable sans doubler la signature. Usage : python3 _build/auteur_blog.py"""
 import glob, html, re, sys, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -9,30 +9,30 @@ NAME = 'Jean-Marc Murith'
 PERSON_ID = 'https://www.murith.ch/conseillers#jean-marc-murith'
 PHOTO = '/img/conseiller-jean-marc-murith-v2-480.webp'
 T = {  # par, label, role, bio, alt, jobTitle, description (JSON-LD), prefixe de langue
- 'fr': dict(by='Par', label='Article rédigé par', role='Spécialiste funéraire, titulaire d’un brevet en pompes funèbres',
+ 'fr': dict(by='Par', label='Article rédigé par', role='Spécialiste funéraire avec brevet fédéral',
             bio='Maison Murith, pompes funèbres à Genève depuis 1888. Formateur officiel au sein de l’Association Suisse des Services Funéraires (ASSF).',
             alt='Jean-Marc Murith, spécialiste funéraire – Maison Murith, Genève', job='Spécialiste funéraire',
-            desc='Spécialiste funéraire, titulaire d’un brevet en pompes funèbres, Maison Murith, Genève.', pre=''),
- 'en': dict(by='By', label='Article written by', role='Funeral specialist, holder of a professional certificate (brevet) in funeral services',
+            desc='Spécialiste funéraire avec brevet fédéral, Maison Murith, Genève.', pre=''),
+ 'en': dict(by='By', label='Article written by', role='Funeral specialist with Swiss federal professional certificate (brevet fédéral)',
             bio='Maison Murith, funeral directors in Geneva since 1888. Official trainer at the Swiss Association of Funeral Services (ASSF).',
             alt='Jean-Marc Murith, funeral specialist – Maison Murith, Geneva', job='Funeral specialist',
-            desc='Funeral specialist, holder of a professional certificate (brevet) in funeral services, Maison Murith, Geneva.', pre='/en'),
- 'de': dict(by='Von', label='Verfasst von', role='Bestattungsspezialist mit Brevet im Bestattungswesen',
+            desc='Funeral specialist with Swiss federal professional certificate (brevet fédéral), Maison Murith, Geneva.', pre='/en'),
+ 'de': dict(by='Von', label='Verfasst von', role='Bestattungsspezialist mit eidgenössischem Fachausweis',
             bio='Maison Murith, Bestattungsinstitut in Genf seit 1888. Offizieller Ausbilder beim Schweizerischen Verband der Bestattungsdienste (ASSF).',
             alt='Jean-Marc Murith, Bestattungsspezialist – Maison Murith, Genf', job='Bestattungsspezialist',
-            desc='Bestattungsspezialist mit Brevet im Bestattungswesen, Maison Murith, Genf.', pre='/de'),
- 'it': dict(by='Di', label='Articolo scritto da', role='Specialista funerario, titolare di un brevetto nelle onoranze funebri',
+            desc='Bestattungsspezialist mit eidgenössischem Fachausweis, Maison Murith, Genf.', pre='/de'),
+ 'it': dict(by='Di', label='Articolo scritto da', role='Specialista funerario con brevetto federale',
             bio='Maison Murith, pompe funebri a Ginevra dal 1888. Formatore ufficiale presso l\'Associazione Svizzera dei Servizi Funerari (ASSF).',
             alt='Jean-Marc Murith, specialista funerario – Maison Murith, Ginevra', job='Specialista funerario',
-            desc='Specialista funerario, titolare di un brevetto nelle onoranze funebri, Maison Murith, Ginevra.', pre='/it'),
- 'es': dict(by='Por', label='Artículo redactado por', role='Especialista funerario, titular de un certificado profesional (brevet) en servicios funerarios',
+            desc='Specialista funerario con brevetto federale, Maison Murith, Ginevra.', pre='/it'),
+ 'es': dict(by='Por', label='Artículo redactado por', role='Especialista funerario con certificado profesional federal suizo (brevet fédéral)',
             bio='Maison Murith, servicios funerarios en Ginebra desde 1888. Formador oficial de la Asociación Suiza de Servicios Funerarios (ASSF).',
             alt='Jean-Marc Murith, especialista funerario – Maison Murith, Ginebra', job='Especialista funerario',
-            desc='Especialista funerario, titular de un certificado profesional (brevet) en servicios funerarios, Maison Murith, Ginebra.', pre='/es'),
- 'pt': dict(by='Por', label='Artigo redigido por', role='Especialista funerário, titular de um certificado profissional (brevet) em serviços funerários',
+            desc='Especialista funerario con certificado profesional federal suizo (brevet fédéral), Maison Murith, Ginebra.', pre='/es'),
+ 'pt': dict(by='Por', label='Artigo redigido por', role='Especialista funerário com certificado profissional federal suíço (brevet fédéral)',
             bio='Maison Murith, serviços funerários em Genebra desde 1888. Formador oficial da Associação Suíça dos Serviços Funerários (ASSF).',
             alt='Jean-Marc Murith, especialista funerário – Maison Murith, Genebra', job='Especialista funerário',
-            desc='Especialista funerário, titular de um certificado profissional (brevet) em serviços funerários, Maison Murith, Genebra.', pre='/pt'),
+            desc='Especialista funerário com certificado profissional federal suíço (brevet fédéral), Maison Murith, Genebra.', pre='/pt'),
 }
 e = html.escape
 n = 0
@@ -41,6 +41,12 @@ for f in sorted(glob.glob('blog/*.html') + glob.glob('??/blog/*.html')):
     t = T[lang]
     h = open(f, encoding='utf-8').read()
     if 'class="post-author"' in h:
+        h2 = re.sub(r'(<p class="pa-role">).*?(</p>)', lambda m: m.group(1) + e(t['role']) + m.group(2), h, count=1)
+        h2 = re.sub(r'("@id":"%s","name":"%s","jobTitle":"[^"]*","description":")[^"]*(")' % (re.escape(PERSON_ID), NAME),
+                    lambda m: m.group(1) + t['desc'] + m.group(2), h2, count=1)
+        if h2 != h:
+            open(f, 'w', encoding='utf-8').write(h2)
+            n += 1
         continue
     url = f"https://www.murith.ch{t['pre']}/conseillers"
     # 1. ligne d'infos du hero
@@ -66,4 +72,4 @@ for f in sorted(glob.glob('blog/*.html') + glob.glob('??/blog/*.html')):
     h = h.replace(old, person)
     open(f, 'w', encoding='utf-8').write(h)
     n += 1
-print(n, 'article(s) signé(s)')
+print(n, 'article(s) signé(s) ou mis à jour')
