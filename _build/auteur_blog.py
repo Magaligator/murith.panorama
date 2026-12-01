@@ -40,36 +40,38 @@ for f in sorted(glob.glob('blog/*.html') + glob.glob('??/blog/*.html')):
     lang = f.split('/')[0] if f[2] == '/' else 'fr'
     t = T[lang]
     h = open(f, encoding='utf-8').read()
-    if 'class="post-author"' in h:
-        h2 = re.sub(r'(<p class="pa-role">).*?(</p>)', lambda m: m.group(1) + e(t['role']) + m.group(2), h, count=1)
-        h2 = re.sub(r'("@id":"%s","name":"%s","jobTitle":"[^"]*","description":")[^"]*(")' % (re.escape(PERSON_ID), NAME),
-                    lambda m: m.group(1) + t['desc'] + m.group(2), h2, count=1)
-        if h2 != h:
-            open(f, 'w', encoding='utf-8').write(h2)
-            n += 1
-        continue
+    orig = h
     url = f"https://www.murith.ch{t['pre']}/conseillers"
-    # 1. ligne d'infos du hero
-    i = h.find('post-hero-sec')
-    m = re.search(r'<div class="meta">(.*?)</div>', h[i:])
-    assert m, f
-    new_meta = f'<div class="meta">{m.group(1)}<span class="by">{e(t["by"])} {NAME}</span></div>'
-    h = h[:i + m.start()] + new_meta + h[i + m.end():]
-    # 2. encadré auteur avant le bouton « Tous les articles »
-    box = (f'<aside aria-label="{e(t["label"])}" class="post-author"><a class="pa-photo" href="{t["pre"]}/conseillers" tabindex="-1" aria-hidden="true">'
-           f'<img alt="{e(t["alt"])}" decoding="async" height="96" loading="lazy" src="{PHOTO}" width="96"/></a>'
-           f'<div><p class="pa-by">{e(t["label"])}</p><p class="pa-name"><a href="{t["pre"]}/conseillers">{NAME}</a></p>'
-           f'<p class="pa-role">{e(t["role"])}</p><p class="pa-bio">{e(t["bio"])}</p></div></aside>')
-    marker = '<div class="btns" style="margin-top:2.6rem">'
-    assert h.count(marker) == 1, f
-    h = h.replace(marker, box + marker)
-    # 3. JSON-LD : auteur = Person
+    # 0. rafraîchit le texte si déjà signé (rôle, description)
+    if 'class="post-author"' in h:
+        h = re.sub(r'(<p class="pa-role">).*?(</p>)', lambda m: m.group(1) + e(t['role']) + m.group(2), h, count=1)
+        h = re.sub(r'("@id":"%s","name":"%s","jobTitle":"[^"]*","description":")[^"]*(")' % (re.escape(PERSON_ID), NAME),
+                   lambda m: m.group(1) + t['desc'] + m.group(2), h, count=1)
+    # 1. ligne d'infos du hero : « Par … » (ajoutée seulement si absente)
+    if '<span class="by">' not in h:
+        i = h.find('post-hero-sec')
+        m = re.search(r'<div class="meta">(.*?)</div>', h[i:])
+        assert m, f
+        new_meta = f'<div class="meta">{m.group(1)}<span class="by">{e(t["by"])} {NAME}</span></div>'
+        h = h[:i + m.start()] + new_meta + h[i + m.end():]
+    # 2. encadré auteur avant le bouton « Tous les articles » (seulement s'il manque)
+    if 'class="post-author"' not in h:
+        box = (f'<aside aria-label="{e(t["label"])}" class="post-author"><a class="pa-photo" href="{t["pre"]}/conseillers" tabindex="-1" aria-hidden="true">'
+               f'<img alt="{e(t["alt"])}" decoding="async" height="96" loading="lazy" src="{PHOTO}" width="96"/></a>'
+               f'<div><p class="pa-by">{e(t["label"])}</p><p class="pa-name"><a href="{t["pre"]}/conseillers">{NAME}</a></p>'
+               f'<p class="pa-role">{e(t["role"])}</p><p class="pa-bio">{e(t["bio"])}</p></div></aside>')
+        marker = '<div class="btns" style="margin-top:2.6rem">'
+        assert h.count(marker) == 1, f
+        h = h.replace(marker, box + marker)
+    # 3. JSON-LD : auteur = Person (seulement si l'auteur est encore l'entreprise)
     old = '"author":{"@id":"https://www.murith.ch/#entreprise"}'
-    assert h.count(old) == 1, f
-    person = ('"author":{"@type":"Person","@id":"%s","name":"%s","jobTitle":"%s","description":"%s","url":"%s",'
-              '"image":"https://www.murith.ch%s","worksFor":{"@id":"https://www.murith.ch/#entreprise"}}'
-              % (PERSON_ID, NAME, t['job'], t['desc'], url, PHOTO))
-    h = h.replace(old, person)
-    open(f, 'w', encoding='utf-8').write(h)
-    n += 1
+    if old in h:
+        assert h.count(old) == 1, f
+        person = ('"author":{"@type":"Person","@id":"%s","name":"%s","jobTitle":"%s","description":"%s","url":"%s",'
+                  '"image":"https://www.murith.ch%s","worksFor":{"@id":"https://www.murith.ch/#entreprise"}}'
+                  % (PERSON_ID, NAME, t['job'], t['desc'], url, PHOTO))
+        h = h.replace(old, person)
+    if h != orig:
+        open(f, 'w', encoding='utf-8').write(h)
+        n += 1
 print(n, 'article(s) signé(s) ou mis à jour')
