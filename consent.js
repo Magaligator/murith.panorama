@@ -5,6 +5,7 @@
    Pour changer d'identifiant : relancer « GA_ID=G-XXXXXXXXXX node prepare-bascule.mjs ». */
 (function () {
   var GA_ID = 'G-VFGR6SHT98';
+  var GTM_ID = 'GTM-TRQZG43F';   // Google Tag Manager : chargé seulement après « Accepter »
   var T = {"fr":{"h":"Cookies et mesure d'audience","p":"Avec votre accord, nous utilisons Google Analytics pour mesurer l'audience du site et l'améliorer. Rien n'est déposé ni transmis à Google tant que vous n'avez pas accepté.","ok":"Accepter","no":"Refuser","more":"En savoir plus","manage":"Gérer les cookies"},"en":{"h":"Cookies and audience measurement","p":"With your consent, we use Google Analytics to measure and improve the site. Nothing is stored or sent to Google until you accept.","ok":"Accept","no":"Decline","more":"Learn more","manage":"Cookie settings"},"de":{"h":"Cookies und Reichweitenmessung","p":"Mit Ihrer Einwilligung nutzen wir Google Analytics, um die Website zu messen und zu verbessern. Solange Sie nicht zugestimmt haben, wird nichts gespeichert oder an Google übermittelt.","ok":"Akzeptieren","no":"Ablehnen","more":"Mehr erfahren","manage":"Cookie-Einstellungen"},"it":{"h":"Cookie e misurazione dell'audience","p":"Con il vostro consenso usiamo Google Analytics per misurare e migliorare il sito. Finché non accettate, nulla viene salvato né trasmesso a Google.","ok":"Accetta","no":"Rifiuta","more":"Scopri di più","manage":"Gestisci i cookie"},"es":{"h":"Cookies y medición de audiencia","p":"Con su consentimiento, usamos Google Analytics para medir y mejorar el sitio. No se guarda ni se envía nada a Google hasta que usted acepte.","ok":"Aceptar","no":"Rechazar","more":"Más información","manage":"Gestionar cookies"},"pt":{"h":"Cookies e medição de audiência","p":"Com o seu consentimento, usamos o Google Analytics para medir e melhorar o site. Nada é guardado nem enviado à Google enquanto não aceitar.","ok":"Aceitar","no":"Recusar","more":"Saber mais","manage":"Gerir cookies"}};
   if (!/^G-[A-Z0-9]+$/.test(GA_ID)) return;
   var KEY = 'murith-consent', MAX_AGE = 365 * 864e5;
@@ -29,13 +30,17 @@
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(s);
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var g = document.createElement('script'); g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(g);
   }
   function revoke() {
     window['ga-disable-' + GA_ID] = true;
     var host = location.hostname.replace(/^www\./, '');
     document.cookie.split(';').forEach(function (c) {
       var n = c.split('=')[0].trim();
-      if (n === '_ga' || n.indexOf('_ga_') === 0) {
+      if (n === '_ga' || n.indexOf('_ga_') === 0 || n.indexOf('_gcl_') === 0) {
         document.cookie = n + '=; Max-Age=0; path=/';
         document.cookie = n + '=; Max-Age=0; path=/; domain=' + host;
         document.cookie = n + '=; Max-Age=0; path=/; domain=.' + host;

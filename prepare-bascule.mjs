@@ -1106,6 +1106,7 @@ const CONSENT_JS = String.raw`/*! Magali Tshikudi - Websituation | https://www.w
    Pour changer d'identifiant : relancer « GA_ID=G-XXXXXXXXXX node prepare-bascule.mjs ». */
 (function () {
   var GA_ID = '__GA_ID__';
+  var GTM_ID = 'GTM-TRQZG43F';   // Google Tag Manager : chargé seulement après « Accepter »
   var T = __TXT__;
   if (!/^G-[A-Z0-9]+$/.test(GA_ID)) return;
   var KEY = 'murith-consent', MAX_AGE = 365 * 864e5;
@@ -1130,13 +1131,17 @@ const CONSENT_JS = String.raw`/*! Magali Tshikudi - Websituation | https://www.w
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(s);
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var g = document.createElement('script'); g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+    document.head.appendChild(g);
   }
   function revoke() {
     window['ga-disable-' + GA_ID] = true;
     var host = location.hostname.replace(/^www\./, '');
     document.cookie.split(';').forEach(function (c) {
       var n = c.split('=')[0].trim();
-      if (n === '_ga' || n.indexOf('_ga_') === 0) {
+      if (n === '_ga' || n.indexOf('_ga_') === 0 || n.indexOf('_gcl_') === 0) {
         document.cookie = n + '=; Max-Age=0; path=/';
         document.cookie = n + '=; Max-Age=0; path=/; domain=' + host;
         document.cookie = n + '=; Max-Age=0; path=/; domain=.' + host;
