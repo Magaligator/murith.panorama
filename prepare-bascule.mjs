@@ -284,7 +284,7 @@ function buildPrivacy(l) {
    ───────────────────────────────────────────────────────────── */
 const ART = {
   slug: 'cout-obseques-geneve',
-  published: '2024-04-29T00:00:00+02:00', modified: DATE + 'T09:00:00+01:00',
+  published: '2026-11-25T09:00:00+01:00', modified: '2026-11-25T09:00:00+01:00',   // dates figées (demande du 01/12/2026) : ne plus suivre DATE
   img: { base: 'poignee-de-main', w: 1600, h: 940 },
 };
 const artPath = l => (l === 'fr' ? '' : `/${l}`) + `/blog/${ART.slug}`;
@@ -716,7 +716,7 @@ function patchSitemap(sm) {
   for (const l of LANGS) {
     const loc = BASE + artPath(l);
     sm = dropUrl(sm, loc);
-    const entry = sitemapUrl(loc, DATE, alts, [`${BASE}/img/${ART.img.base}-1600.webp`]) + '\n';
+    const entry = sitemapUrl(loc, ART.modified.slice(0, 10), alts, [`${BASE}/img/${ART.img.base}-1600.webp`]) + '\n';
     const at = sm.indexOf(`<url><loc>${BASE + (l === 'fr' ? '' : '/' + l)}/blog/cout-rapatriement-corps</loc>`);
     sm = at >= 0 ? sm.slice(0, at) + entry + sm.slice(at) : sm.replace('</urlset>', entry + '</urlset>');
   }
@@ -1347,6 +1347,7 @@ console.log((seo.stdout + seo.stderr).split('\n').filter(l => /ERREUR|OK :|Pages
 
 // Le script régénère l'article /blog/cout-obseques-geneve depuis son modèle : on remet la signature de l'auteur (idempotent).
 { const r = spawnSync('python3', ['_build/auteur_blog.py'], { cwd: root, encoding: 'utf8' }); say(`signature des articles (auteur_blog.py) : ${r.status === 0 ? 'OK' : 'ÉCHEC (code ' + r.status + ')'}`); }
+{ const r = spawnSync('python3', ['_build/dates_blog.py'], { cwd: root, encoding: 'utf8' }); say(`dates des articles (dates_blog.py) : ${r.status === 0 ? 'OK' : 'ÉCHEC (code ' + r.status + ')'}`); }
 console.log('\nTerminé. Prochaines étapes :');
 console.log('  git status                      # relire les fichiers modifiés');
 console.log('  node dev-server.mjs 3000        # tester http://localhost:3000/politique-de-confidentialite et /blog/cout-obseques-geneve');
