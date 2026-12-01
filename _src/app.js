@@ -1312,3 +1312,27 @@
   function chg(e) { if (e.matches === start) return; clearTimeout(t); t = setTimeout(function () { if (mq.matches !== start) location.reload(); }, 250); }
   if (mq.addEventListener) mq.addEventListener('change', chg); else if (mq.addListener) mq.addListener(chg);
 })();
+
+/* Images différées (accueil) */
+(function () {
+  var d = document;
+  function hydrate(im) {
+    var s = im.getAttribute('data-src'); if (!s) return;
+    var ss = im.getAttribute('data-srcset'); if (ss) im.srcset = ss;
+    im.src = s; im.removeAttribute('data-src'); im.removeAttribute('data-srcset');
+  }
+  var all = Array.prototype.slice.call(d.querySelectorAll('img[data-src]'));
+  var slides = all.filter(function (i) { return i.closest('[data-aslide]'); });
+  var rest = all.filter(function (i) { return slides.indexOf(i) < 0; });
+  function loadSlides() { slides.forEach(hydrate); }
+  if (slides.length) {
+    if (d.readyState === 'complete') setTimeout(loadSlides, 1500);
+    else window.addEventListener('load', function () { setTimeout(loadSlides, 1500); });
+  }
+  if (rest.length) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { hydrate(e.target); io.unobserve(e.target); } }); }, { rootMargin: '600px 0px' });
+      rest.forEach(function (i) { io.observe(i); });
+    } else rest.forEach(hydrate);
+  }
+})();
