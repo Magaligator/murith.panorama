@@ -2124,9 +2124,9 @@ html[data-theme="panorama"] .mnav a[aria-current="page"]{color:var(--gold);font-
   html[data-theme="panorama"][data-theme] .hero-pan .pan-bg img{object-position:50% 35%}
 }
 
-/* — correctifs V64 (3) : bouton d'appel à gauche, boutons à deux lignes, haut du héros Panorama — */
+/* — correctifs V64 (3) : boutons à deux lignes, haut du héros Panorama ; barre d'appel alignée à droite (2 déc. 2026) — */
 @media(max-width:700px){
-  html[data-theme][data-theme] .callbar{left:16px;right:auto;transform:none}
+  html[data-theme][data-theme] .callbar{left:auto;right:12px;transform:none}
   html[data-theme][data-theme] .cta-card .btn{white-space:normal;line-height:1.3;padding-block:12px;min-height:48px;height:auto}
   html[data-theme="panorama"][data-theme] .hero-pan .pan-shade{background:linear-gradient(180deg,rgba(8,16,32,.6) 0%,rgba(8,16,32,.2) 20%,rgba(8,16,32,.05) 36%,rgba(8,16,32,.55) 64%,rgba(8,16,32,.9) 100%)}
 }
@@ -2195,7 +2195,7 @@ html[data-theme="panorama"] .contact-photo-fig figcaption{margin-top:.8rem;font-
   html[data-theme="panorama"][data-theme][lang] .pb-s .btns .btn{justify-content:center;width:100%}
 
   /* CTA « Mon devis » toujours visible à côté de « Appeler » */
-  html[data-theme="panorama"][data-theme][lang] .callbar{display:flex;gap:8px;align-items:center;justify-content:center;width:calc(100% - 24px);max-width:420px}
+  html[data-theme="panorama"][data-theme][lang] .callbar{display:flex;gap:8px;align-items:center;justify-content:center;width:calc(100% - 24px);max-width:420px;left:auto;right:12px}
   html[data-theme="panorama"][data-theme][lang] .callbar .c1{flex:1 1 auto;justify-content:center;padding:0 14px;white-space:nowrap}
   html[data-theme="panorama"][data-theme][lang] .callbar .c2{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:46px;padding:0 20px;border-radius:999px;background:#fff;color:var(--navy,#1F3A5F);border:1.5px solid var(--navy,#1F3A5F);font-weight:600;font-size:.82rem;text-decoration:none;box-shadow:0 8px 24px rgba(10,20,40,.22);white-space:nowrap}
 
