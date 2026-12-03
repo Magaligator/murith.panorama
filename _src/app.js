@@ -1277,9 +1277,13 @@
       var sx = null;
       panel.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
       panel.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) show((cur + (dx < 0 ? 1 : items.length - 1)) % items.length, true); });
-      show(0, true); still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* hauteur fixe du panneau = texte le plus long : plus de saut de mise en page quand le texte change pendant le défilement */
+      function fit() { var keep = txt.textContent; panel.style.minHeight = ''; var h = 0; items.forEach(function (it) { txt.textContent = label(it); h = Math.max(h, panel.offsetHeight); }); txt.textContent = keep; panel.style.minHeight = h + 'px'; }
+      if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
+      show(0, true); fit(); still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; if (seen && !still) arm(); else { clearTimeout(timer); panel.classList.remove('run'); } }, { threshold: .6 }).observe(f);
-      window.addEventListener('resize', function () { show(cur, true); });
+      var lastW = window.innerWidth; /* iOS : la barre d'adresse qui se replie déclenche « resize » à chaque défilement — on ne réagit qu'à un vrai changement de largeur */
+      window.addEventListener('resize', function () { if (window.innerWidth === lastW) return; lastW = window.innerWidth; fit(); show(cur, true); });
     }
   }
 })();

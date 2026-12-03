@@ -580,7 +580,7 @@ dialog.lb::backdrop{background:rgba(6,10,26,.94);backdrop-filter:blur(8px)}
 .tl-body figure{margin:0;border-radius:var(--r-m);overflow:hidden;border:1px solid var(--line)}
 .tl-body figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;filter:sepia(.22) saturate(.9)}
 .alt .tl{--tl-bg:var(--bg-alt)}
-@media(max-width:820px){.tl{--yw:64px}.tl-body{grid-template-columns:1fr}.tl-year b{font-size:var(--fs-m);padding:0}}
+@media(max-width:820px){.tl{--yw:64px}.tl-body{grid-template-columns:1fr}.tl-year b{font-size:1.2rem;line-height:1.1;padding:0 0 14px}.tl-item.in .tl-year i{box-shadow:0 0 0 4px var(--accent-soft)}}
 .topbar .tb-btn{white-space:nowrap}
 @media(max-width:560px){.topbar .tb-r>a:not(.tb-btn),.topbar .container>a:not(.tb-btn){display:none}.topbar .container{justify-content:space-between!important}}
 
@@ -1363,7 +1363,7 @@ html[data-theme="panorama"] .facts.f5 .big{display:block;font-family:var(--font-
 .fl-item h3{padding-right:130px}
 .fl-item.pulse{animation:flpulse .7s var(--ease)}
 @keyframes flpulse{0%{transform:scale(1)}40%{transform:scale(1.012)}100%{transform:scale(1)}}
-@media(max-width:640px){.fl-tool{grid-template-columns:1fr;position:static}.fl-item h3{padding-right:0;padding-top:44px}.fl-item .fl-done{right:auto;left:clamp(16px,2vw,24px)}}
+@media(max-width:640px){.fl-tool{grid-template-columns:1fr;position:static}.fl-item h3{padding-right:0;padding-top:44px}.fl-item .fl-done{top:14px;right:14px;left:auto}}
 @media print{.fl-tool,.fl-toast,.fl-toggle{display:none!important}.site-header,.topbar,.callbar,.to-top,.site-footer,.cta-dual,#faq,.phead{display:none!important}.fl-item{break-inside:avoid;border:1px solid #999}.fl-item .fl-more{max-height:none!important;opacity:1!important}}
 @media(prefers-reduced-motion:reduce){.fl-ring .fg,.fl-item,.fl-item .fl-more{transition:none}.fl-item.pulse{animation:none}}
 /* introduction humaine de la page Fleurs */
@@ -2195,8 +2195,8 @@ html[data-theme="panorama"] .contact-photo-fig figcaption{margin-top:.8rem;font-
   html[data-theme="panorama"][data-theme][lang] .pb-s .btns .btn{justify-content:center;width:100%}
 
   /* CTA « Mon devis » toujours visible à côté de « Appeler » */
-  html[data-theme="panorama"][data-theme][lang] .callbar{display:flex;gap:8px;align-items:center;justify-content:center;width:calc(100% - 24px);max-width:420px;left:auto;right:12px}
-  html[data-theme="panorama"][data-theme][lang] .callbar .c1{flex:1 1 auto;justify-content:center;padding:0 14px;white-space:nowrap}
+  html[data-theme="panorama"][data-theme][lang] .callbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;width:auto;max-width:calc(100% - 24px);left:auto;right:calc(12px + env(safe-area-inset-right));transform:none}
+  html[data-theme="panorama"][data-theme][lang] .callbar .c1{flex:0 1 auto;justify-content:center;padding:0 18px;white-space:nowrap}
   html[data-theme="panorama"][data-theme][lang] .callbar .c2{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:46px;padding:0 20px;border-radius:999px;background:#fff;color:var(--navy,#1F3A5F);border:1.5px solid var(--navy,#1F3A5F);font-weight:600;font-size:.82rem;text-decoration:none;box-shadow:0 8px 24px rgba(10,20,40,.22);white-space:nowrap}
 
   /* Page Salons : introduction courte + points clés interactifs */
@@ -2215,7 +2215,7 @@ html[data-theme="panorama"] .contact-photo-fig figcaption{margin-top:.8rem;font-
   html[data-theme="panorama"][data-theme][lang] .facts-panel span{display:block;animation:fpIn .35s ease}
   html[data-theme="panorama"][data-theme][lang] .facts-panel i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold-soft,#C9B285)}
   html[data-theme="panorama"][data-theme][lang] .facts-panel.run i{animation:fpBar 4.5s linear forwards}
-  @keyframes fpIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes fpIn{from{opacity:0}to{opacity:1}}
   @keyframes fpBar{from{width:0}to{width:100%}}
   @media (prefers-reduced-motion:reduce){html[data-theme="panorama"][data-theme][lang] .facts-panel span{animation:none}html[data-theme="panorama"][data-theme][lang] .facts-panel.run i{animation:none}}
 }
@@ -2493,4 +2493,11 @@ html[data-theme="panorama"][data-theme][lang] .hero-pan h1 .eyebrow{color:#E4CB8
   html[data-theme="panorama"] .tl-item{scroll-margin-top:calc(var(--hdr-h) + var(--tb-h) + 130px)}
   .toc{top:calc(var(--hdr-h) + var(--tb-h) + 24px)}
   html[data-theme="panorama"] #faq .sec-head{top:calc(var(--hdr-h) + var(--tb-h) + 24px)}
+}
+
+/* ===== Mobile (2 déc. 2026) — Salons : plus d'air entre « Lire la suite » et les icônes ===== */
+@media(max-width:700px){
+  html[data-theme="panorama"][data-theme][lang] body .intro-grid .m-more-btn{margin-bottom:12px}
+  html[data-theme="panorama"][data-theme][lang] body .facts.f5.is-tabs,html[data-theme="panorama"][data-theme][lang] body:has(.cyl-sec) .facts.f5.is-tabs{margin-top:36px}
+  html[data-theme="panorama"][data-theme][lang] .facts-panel{transform:none;will-change:auto}
 }
