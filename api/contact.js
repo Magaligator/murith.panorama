@@ -146,13 +146,18 @@ function staffMail(o) {
 /* Accepte le site (murith.ch, www.murith.ch) ; les adresses .vercel.app et localhost seulement hors production. */
 function originOk(req) {
   const o = req.headers.origin || '';
-  if (!o) return true;
+  if (!o) return false; // un navigateur envoie toujours l'origine ; son absence trahit un script
   let host; try { host = new URL(o).hostname; } catch (e) { return false; }
   if (host === 'murith.ch' || host === 'www.murith.ch') return true;
   // l'adresse de test du projet (murithch.vercel.app) reste autorisée pour pouvoir tester avant la bascule du domaine
   if (host === 'murithch.vercel.app' || host === 'murith-panorama.vercel.app' || (process.env.VERCEL_PROJECT_PRODUCTION_URL && host === process.env.VERCEL_PROJECT_PRODUCTION_URL)) return true;
   return process.env.VERCEL_ENV !== 'production' && (host.endsWith('.vercel.app') || host === 'localhost');
 }
+
+/* Noms des champs réellement présents dans les formulaires du site (toutes langues). */
+const KNOWN_FIELDS = new Set(["Ablauf der Bestattung", "Additional comments", "Address", "Adresse", "Apelido", "Apellidos", "Art der Trauerfeier", "Ceremony venue", "Cognome", "Comentarios adicionales", "Comentários adicionais", "Commentaires additionnels", "Commenti aggiuntivi", "Correo electrónico", "Desarrollo del funeral", "Desenrolar do funeral", "Dirección", "Dressing", "Déroulement des obsèques", "E-Mail", "E-mail", "Einkleidung", "Email", "First name", "Habillage", "How the funeral will take place", "Indirizzo", "Last name", "Lieu de la cérémonie", "Local da cerimónia", "Lugar de la ceremonia", "Luogo della cerimonia", "Mensagem", "Mensaje", "Message", "Messaggio", "Morada", "Nachname", "Nachricht", "Name der anfragenden Person", "Name der verstorbenen oder sterbenden Person", "Name of the deceased or of the relative at end of life", "Name of the person requesting the quote", "Nom", "Nom du demandeur de devis", "Nom du défunt ou du proche en fin de vie", "Nombre", "Nombre de quien solicita el presupuesto", "Nombre del difunto o del allegado en final de vida", "Nome", "Nome de quem pede o orçamento", "Nome del defunto o del familiare in fine vita", "Nome di chi richiede il preventivo", "Nome do falecido ou do familiar em fim de vida", "Nome próprio", "Ort der Trauerfeier", "Prénom", "Sargtyp", "Svolgimento delle esequie", "Telefon", "Telefone", "Telefono", "Telephone", "Teléfono", "Tipo de ataúd", "Tipo de caixão", "Tipo de ceremonia", "Tipo de cerimónia", "Tipo di bara", "Tipo di cerimonia", "Type de cercueil", "Type de cérémonie", "Type of ceremony", "Type of coffin", "Téléphone", "Vestimenta", "Vestizione", "Vestuário", "Vorname", "Zusätzliche Bemerkungen"]);
+/* Domaines réservés aux tests : aucune vraie personne ne peut y avoir une adresse. */
+const FAKE_EMAIL = /@(?:[^@]*\.)?(?:example\.(?:com|net|org)|test|invalid|localhost)$/i;
 
 /* Limite simple : 6 envois par adresse IP et par tranche de 10 minutes (par instance, au mieux). */
 const hits = new Map();
@@ -195,6 +200,8 @@ async function handler(req, res) {
   if (!fields.length) return res.status(400).json({ ok: false });
 
   const email = oneLine(b.email, 200);
+  // Robots : champ inconnu du site ou adresse de test. On répond « ok » sans rien envoyer.
+  if (fields.some(f => !KNOWN_FIELDS.has(f.label)) || FAKE_EMAIL.test(email)) return res.status(200).json({ ok: true });
   const emailOk = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(email);
   const lang = LANGS.indexOf(b.lang) >= 0 ? b.lang : 'fr';
   const kind = b.kind === 'devis' ? 'devis' : 'contact';
